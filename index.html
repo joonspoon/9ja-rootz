@@ -71,33 +71,37 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;text-al
 </style>
 <main class="panel" id="panel" aria-live="polite"></main>
 <style>
-.when{border-top:1px solid var(--line);max-width:720px;margin:0 auto;padding:44px max(5vw,16px) 8px}
+.when{max-width:720px;margin:0 auto;padding:44px max(5vw,16px) 28px}
+.when::before{content:"";display:block;height:6px;margin-bottom:28px;background:linear-gradient(90deg,var(--trad) 0 25%,var(--konto) 25% 50%,var(--shaku) 50% 75%,var(--mara) 75%)}
 .when h2{font-size:26px;margin-bottom:8px}
 .when .lead{color:var(--soft);margin:0 0 22px}
 .dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
-.date{border:1px solid var(--line);padding:18px 20px}
-.date .city{font:700 22px/1.1 "Josefin Sans",sans-serif;color:var(--trad)}
+.date{padding:18px 20px;border-left:6px solid var(--dc);background:color-mix(in srgb,var(--dc) 28%,#000)}
+.date .city{font:700 22px/1.1 "Josefin Sans",sans-serif;color:var(--dc)}
+.date .where{color:#d8ccb8}
 .date .days{font-size:18px;margin:8px 0 2px;white-space:nowrap}
 .date .where{color:var(--soft);font-size:15px}
-.cta{max-width:720px;margin:0 auto;padding:32px max(5vw,16px) 56px}
+.ctaband{background:var(--trad);color:#1a120c}
+.cta{max-width:720px;margin:0 auto;padding:36px max(5vw,16px) 40px}
+.cta p{font-size:18px}
 .cta p{margin:0 0 12px}
 .cta form{display:flex;flex-wrap:wrap;gap:10px}
-.cta input{flex:1 1 220px;font:16px Literata,Georgia,serif;padding:11px 14px;min-height:46px;background:#111;color:var(--cream);border:1px solid #5a5045}
-.cta input:focus{outline:2px solid var(--trad);border-color:transparent}
-.cta button{font:600 16px "Josefin Sans",sans-serif;padding:11px 20px;min-height:46px;background:var(--cream);color:#000;border:0;cursor:pointer}
-.cta button:hover,.cta button:focus-visible{background:var(--trad);color:var(--cream);outline:none}
-.cta .msg{min-height:1.4em;margin-top:10px;font-size:15px;color:var(--soft)}
+.cta input{flex:1 1 220px;font:16px Literata,Georgia,serif;padding:11px 14px;min-height:46px;background:#fbefd6;color:#1a120c;border:0}
+.cta input:focus{outline:3px solid #000}
+.cta button{font:600 16px "Josefin Sans",sans-serif;padding:11px 20px;min-height:46px;background:#000;color:var(--cream);border:0;cursor:pointer}
+.cta button:hover,.cta button:focus-visible{background:var(--shaku);color:#000;outline:none}
+.cta .msg{min-height:1.4em;margin-top:10px;font-size:15px;color:#2a1a10}
 .hp{position:absolute;left:-9999px}
 </style>
 <section class="when" aria-labelledby="when-h">
   <h2 id="when-h">Lagos &amp; Berlin</h2>
   <p class="lead">A three-day tour of Nigerian culture &amp; history through dance: workshops with Lagos teachers, the stories behind each style, and a party every night celebrating the spirit of that day's style.</p>
   <div class="dates">
-    <div class="date"><div class="city">Lagos</div><div class="days">Fri 26 &ndash; Sun 28 Feb 2027</div><div class="where">Bariga, Lagos</div></div>
-    <div class="date"><div class="city">Berlin</div><div class="days">Fri 27 &ndash; Sun 29 Aug 2027</div><div class="where">Venue to be announced</div></div>
+    <div class="date" style="--dc:#b8714a"><div class="city">Lagos</div><div class="days">Fri 26 &ndash; Sun 28 Feb 2027</div><div class="where">Bariga, Lagos</div></div>
+    <div class="date" style="--dc:#5b80c4"><div class="city">Berlin</div><div class="days">Fri 27 &ndash; Sun 29 Aug 2027</div><div class="where">Venue to be announced</div></div>
   </div>
 </section>
-<section class="cta" aria-label="Sign up">
+<div class="ctaband"><section class="cta" aria-label="Sign up">
   <p>To learn more, leave your email. We'll tell you when sign-ups open.</p>
   <form id="signup" novalidate>
     <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
@@ -106,6 +110,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;text-al
   </form>
   <p class="msg" id="msg" role="status"></p>
 </section>
+</div>
 <footer id="foot"></footer>
 
 <script>
