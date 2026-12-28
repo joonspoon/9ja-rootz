@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9JA ROOTS</title>
+<meta name="claude:search" content="One-page site for 9JA ROOTS built around its logo: a tree in a frame, the wordmark and four patterned triangles. Hovering or tapping a triangle fills it with its colour and shows that dance style's section of the article (Traditional, Konto, Shaku, Mara); with nothing selected the full article shows. Cream on black, like a printed emblem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Josefin+Sans:wght@600;700&display=swap">
+<style>
+/* VOICE: quiet, confident, editorial. The logo does the talking.
+   IDEA: the emblem is the menu. Each triangle is a door into one style.
+   PICTURE: the logo, large, its triangles taking their colour when touched.
+   COLOUR and TYPE: black and cream from the logo; clay, red, yellow, blue only for the four styles. Josefin Sans headings (geometric like the wordmark), Literata text.
+   LAYOUT: logo across the top, one reading column below that swaps between the article and a style. */
+:root{color-scheme:dark;--bg:#000;--cream:#fbefd6;--soft:#c9bba2;--line:#3a332b;
+--trad:#b8714a;--konto:#b5362a;--shaku:#e0a526;--mara:#3f63a8;--c:var(--cream)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3,.name{font-family:"Josefin Sans",Futura,"Century Gothic",sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{max-width:1240px;margin:0 auto;padding:clamp(12px,3vw,40px) max(3vw,12px) 0}
+.emblem{display:block;width:100%;height:auto}
+.tri{cursor:pointer;outline:none}
+.tri .fill{mix-blend-mode:lighten;fill:var(--tc);opacity:0;transition:opacity .25s}
+.tri .hit{fill:transparent}
+.tri .ring{fill:none;stroke:var(--tc);stroke-width:6;opacity:0;transition:opacity .25s}
+.tri:hover .fill,.tri.on .fill{opacity:1}
+.tri:focus-visible .ring{opacity:1}
+.hint{text-align:center;color:var(--soft);font-size:15px;margin:4px 0 0}
+</style>
+<header class="hero" id="top">
+  <svg class="emblem" id="emblem" viewBox="180 170 1260 660" role="group" aria-label="9JA ROOTS logo. The four triangles open the four dance styles.">
+    <image href="logo.png" x="0" y="0" width="1536" height="1024"/>
+  </svg>
+  <p class="hint" id="hint">Hover over or tap a triangle to read about each style.</p>
+</header>
+
+<style>
+.panel{max-width:720px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px) 72px;min-height:60vh}
+.article h1{font-size:clamp(30px,4.4vw,44px);margin-bottom:22px}
+.article h2{font-size:22px;margin:34px 0 10px}
+.article p{margin:0 0 14px}
+.article .by{color:var(--soft);font-style:italic;margin-top:28px}
+.article h2 .dot{display:inline-block;width:.62em;height:.55em;margin-right:.45em;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--dc);vertical-align:.05em}
+.style{border-top:6px solid var(--c);padding-top:28px}
+.style .head{display:flex;align-items:center;gap:20px;margin-bottom:22px}
+.style .mini{width:96px;height:auto;flex:none}
+.style .name{font-size:clamp(36px,6vw,56px);color:var(--c)}
+.style h2{font-size:20px;margin:0 0 12px;color:var(--soft);font-family:Literata,Georgia,serif;font-weight:600}
+.style p{margin:0 0 14px}
+.vid{position:relative;aspect-ratio:16/9;margin:22px 0 8px;background:#111;border:1px solid var(--line)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vidlink{font-size:15px;color:var(--soft)}
+.vidlink a{color:var(--cream)}
+.back{margin-top:22px;font:600 16px "Josefin Sans",sans-serif;background:none;color:var(--cream);border:2px solid var(--cream);padding:10px 18px;min-height:44px;cursor:pointer}
+.back:hover,.back:focus-visible{background:var(--cream);color:#000;outline:none}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;text-align:center;padding:24px 16px}
+.quiet{color:var(--cream);font-weight:600;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.quiet:hover{color:var(--trad);text-decoration-color:currentColor}
+.quiet:focus-visible{outline:2px solid var(--trad);outline-offset:3px}
+@media(max-width:600px){.style .mini{width:64px}body{font-size:16px}}
+</style>
+<main class="panel" id="panel" aria-live="polite"></main>
+<style>
+.when{border-top:1px solid var(--line);max-width:720px;margin:0 auto;padding:44px max(5vw,16px) 8px}
+.when h2{font-size:26px;margin-bottom:8px}
+.when .lead{color:var(--soft);margin:0 0 22px}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.date{border:1px solid var(--line);padding:18px 20px}
+.date .city{font:700 22px/1.1 "Josefin Sans",sans-serif;color:var(--trad)}
+.date .days{font-size:18px;margin:8px 0 2px;white-space:nowrap}
+.date .where{color:var(--soft);font-size:15px}
+.cta{max-width:720px;margin:0 auto;padding:32px max(5vw,16px) 56px}
+.cta p{margin:0 0 12px}
+.cta form{display:flex;flex-wrap:wrap;gap:10px}
+.cta input{flex:1 1 220px;font:16px Literata,Georgia,serif;padding:11px 14px;min-height:46px;background:#111;color:var(--cream);border:1px solid #5a5045}
+.cta input:focus{outline:2px solid var(--trad);border-color:transparent}
+.cta button{font:600 16px "Josefin Sans",sans-serif;padding:11px 20px;min-height:46px;background:var(--cream);color:#000;border:0;cursor:pointer}
+.cta button:hover,.cta button:focus-visible{background:var(--trad);color:var(--cream);outline:none}
+.cta .msg{min-height:1.4em;margin-top:10px;font-size:15px;color:var(--soft)}
+.hp{position:absolute;left:-9999px}
+</style>
+<section class="when" aria-labelledby="when-h">
+  <h2 id="when-h">Lagos &amp; Berlin</h2>
+  <p class="lead">A three-day tour of Nigerian culture &amp; history through dance: workshops with Lagos teachers, the stories behind each style, and a party every night celebrating the spirit of that day's style.</p>
+  <div class="dates">
+    <div class="date"><div class="city">Lagos</div><div class="days">Fri 26 &ndash; Sun 28 Feb 2027</div><div class="where">Bariga, Lagos</div></div>
+    <div class="date"><div class="city">Berlin</div><div class="days">Fri 27 &ndash; Sun 29 Aug 2027</div><div class="where">Venue to be announced</div></div>
+  </div>
+</section>
+<section class="cta" aria-label="Sign up">
+  <p>To learn more, leave your email. We'll tell you when sign-ups open.</p>
+  <form id="signup" novalidate>
+    <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <input type="email" name="email" id="email" placeholder="Your email" autocomplete="email" aria-label="Email address" required>
+    <button type="submit" id="go">Keep me posted</button>
+  </form>
+  <p class="msg" id="msg" role="status"></p>
+</section>
+<footer id="foot"></footer>
+
+<script>
+{
+const STYLES = [
+  { key: "trad", name: "Traditional", colour: "#b8714a", label: "Earth clay",
+    pts: "732,674 859,674 796,779",
+    title: "The roots: dances of livelihood",
+    short: [
+      "Most traditional dances grew out of how people lived and worked. Fishermen, farmers, market women and royals each danced the way they lived, and every people had its own, from Bata among the Yoruba to Atilogwu among the Igbo and Koroso among the Hausa."
+    ],
+    text: [
+      "Before it was entertainment, dance in Nigeria was a vital part of everyday life, spirituality, identity and cultural expression.",
+      "For Yoruba people, dances like Bata, Dundun and Egungun movements were deeply connected to cultural rituals, religious practices and social gatherings. Among the Igbo, dances like Atilogwu celebrated strength, agility and communal identity, while among the Hausa, Koroso dance reflected social traditions and community celebrations.",
+      "This was a way of existence for every tribe in Nigeria. These dances were shaped by indigenous storytelling and by the everyday experiences of the people who lived in those times.",
+      "Most of them grew out of how people lived and worked. In every tribe, fishermen, farmers, market women and royals each danced the way they lived.",
+      "Around Calabar, where life is close to the water, the dances move like water. In the dry north, Hausa herders carry a stick to guide their cattle. That is why their dance bounces the way it does, and why the hands go up as if holding the stick, even when there is no stick.",
+      "Traditional dance is a way of life, shown as dance.",
+      "After colonisation, dance began to take new roots. With urbanisation, migration and the emergence of popular music, its culture began to transform and evolve in a new era, with new bodies."
+    ] },
+  { key: "konto", name: "Konto", colour: "#b5362a", label: "Red",
+    pts: "884,674 1012,674 948,778",
+    title: "A cry for help",
+    videos: [{ id: "O1U-bduFWlI", start: 60 }],
+    pioneers: [{ name: "Surpy", url: "https://www.instagram.com/surpyking/" }],
+    text: [
+      "Like the older dances, Konto came out of the conditions of its time. But it was more than livelihood. It was a way to cry out for help, a dance of activism. It started in Ajegunle, Lagos, in the early 1990s."
+    ] },
+  { key: "shaku", name: "Shaku", colour: "#e0a526", label: "Yellow",
+    pts: "1038,672 1164,672 1101,776",
+    title: "The street's own manners",
+    text: [
+      "Shaku was never a protest. It is the mannerisms of everyday street life, the way a street boy or street girl walks, talks and carries themselves, turned into dance. It celebrates what makes people who they are."
+    ] },
+  { key: "mara", name: "Mara", colour: "#3f63a8", label: "Blue",
+    pts: "1192,674 1318,674 1255,776",
+    title: "A new sound, a new character",
+    text: [
+      "Mara came out of the search for a different sound. Dancers mixed and matched things to keep up with the speed of Lagos. Like Shaku, it is built on mannerisms: Odogwu Mara brought his own character, and his character became a style."
+    ] }
+];
+
+const ARTICLE = [
+  ["h1", "One tree: where Nigerian street dance comes from"],
+  ["p", "To understand the roots of Nigerian dance, we have to start with where Nigerians come from: the rivers, the farmland, the villages and the dry north, at a time when dance was not a form of entertainment but a vital part of everyday life, spirituality, identity and cultural expression."],
+  ["h2", "Many names, one tree"],
+  ["p", "Over the years, the dances coming out of Nigeria have been called many things. Naija craze. Commercial. African contemporary. Naija fusion. Shaku shaku. Leg work. None of them says where it comes from."],
+  ["p", "We call them Naija Street Styles, because they came out of the street, not the studio. This is not an argument about which dance came first. It is about lineage: Konto, Shaku and Mara are branches of one tree, and its roots are traditional dance."],
+  ["style", "trad"],
+  ["h2", "From the village to the city"],
+  ["p", "After colonisation, people moved. Nigeria always had cities, but over time more and more people left the villages for them, Lagos above all, and brought their movement with them. In the city they met new things: popular music, hip hop and a little of Western culture. The dancing changed."],
+  ["p", "But they did not want to become a copy of the West. They took what they had absorbed and mixed it with the traditional knowledge they already carried. What came out was new, and it was theirs."],
+  ["p", "Konto, Shaku and Mara are city styles. They never existed in the villages, but their roots are there."],
+  ["style", "konto"], ["style", "shaku"], ["style", "mara"],
+  ["h2", "Why the roots matter"],
+  ["p", "If you don't know where a move comes from, you can't dance it with intention. A dance is a letter in movement form: every word should mean something. Knowing the roots gives the dance its meaning, for the dancer as much as for the people watching."],
+  ["p", "It matters more here than in most places. Much of Nigerian history was never written down. It was carried in the stories elders told and in the dances people danced. Each dance preserves the way of life of the people who made it."]
+];
+
+// Names show plainly; on hover the text swaps to the link and becomes clickable.
+// Leave url empty until a link is known, and the name stays plain text.
+const TEAM = [
+  { name: "Ridwan Rasheed", alt: "Instagram", url: "" },
+  { name: "King Davinci", alt: "@iam_kingdavinci", url: "https://www.instagram.com/iam_kingdavinci/" },
+  { name: "Gyal Buky", alt: "Instagram", url: "" },
+  { name: "June Clarke", alt: "@joon.sha", url: "https://www.instagram.com/joon.sha/" }
+];
+const ORGS = [
+  { name: "Gemini Productions", alt: "geminiproductions.ng", url: "https://geminiproductions.ng" },
+  { name: "The Future of Dance Company", alt: "thefutureofdance.com.ng", url: "https://thefutureofdance.com.ng/" }
+];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const byKey = Object.fromEntries(STYLES.map((s) => [s.key, s]));
+const NS = "http://www.w3.org/2000/svg";
+const emblem = document.getElementById("emblem");
+const panel = document.getElementById("panel");
+
+// Triangles over the logo: invisible until hovered or chosen, then filled with the style colour.
+// mix-blend-mode "lighten" keeps the cream pattern on top of the colour.
+STYLES.forEach((s) => {
+  const g = document.createElementNS(NS, "g");
+  g.setAttribute("class", "tri");
+  g.setAttribute("tabindex", "0");
+  g.setAttribute("role", "button");
+  g.setAttribute("aria-label", s.name);
+  g.dataset.key = s.key;
+  g.style.setProperty("--tc", s.colour);
+  g.innerHTML = `<polygon class="fill" points="${s.pts}"/><polygon class="ring" points="${s.pts}"/><polygon class="hit" points="${s.pts}"/>`;
+  emblem.appendChild(g);
+});
+
+// A small copy of one triangle, cropped from the logo and coloured
+const mini = (s) => {
+  const p = s.pts.split(" ").map((xy) => xy.split(",").map(Number));
+  const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+  const x = Math.min(...xs) - 6, y = Math.min(...ys) - 6, w = Math.max(...xs) - x + 6, h = Math.max(...ys) - y + 6;
+  return `<svg class="mini" viewBox="${x} ${y} ${w} ${h}" aria-hidden="true"><image href="logo.png" x="0" y="0" width="1536" height="1024"/><polygon points="${s.pts}" fill="${s.colour}" style="mix-blend-mode:lighten"/></svg>`;
+};
+
+const quiet = (x) => x.url
+  ? `<a class="quiet" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`
+  : esc(x.name);
+const list = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+document.getElementById("foot").innerHTML = `A project by ${quiet(ORGS[0])} and ${quiet(ORGS[1])} · Lagos &amp; Berlin`;
+
+const articleHTML = () => `<article class="article fade">${ARTICLE.map(([t, v]) => {
+  if (t === "h1") return `<h1>${esc(v)}</h1>`;
+  if (t === "h2") return `<h2>${esc(v)}</h2>`;
+  if (t === "team") return `<p class="by">By the 9ja Roots team: ${list(TEAM.map(quiet))}.</p>`;
+  if (t === "style") {
+    const s = byKey[v];
+    const head = s.key === "trad" ? s.title : `${s.name}: ${s.title.charAt(0).toLowerCase()}${s.title.slice(1)}`;
+    return `<h2 style="--dc:${s.colour}"><span class="dot"></span>${esc(head)}</h2>${(s.short || s.text).map((x) => `<p>${esc(x)}</p>`).join("")}`;
+  }
+  return `<p>${esc(v)}</p>`;
+}).join("")}</article>`;
+
+const styleHTML = (s) => `<section class="style fade" style="--c:${s.colour}">
+  <div class="head">${mini(s)}<div><p class="name">${esc(s.name)}</p></div></div>
+  <h2>${esc(s.title)}</h2>
+  ${s.text.map((x) => `<p>${esc(x)}</p>`).join("")}
+  ${s.pioneers ? `<p>Watch below: Konto pioneer ${list(s.pioneers.map(quiet))} demonstrates the moves and talks about where the dance comes from, in a short documentary by ${quiet({ name: "AfroConex", url: "https://www.instagram.com/afroconex/" })}.</p>` : ""}
+  ${(s.videos || []).map((v) => {
+    const id = encodeURIComponent(v.id), t = Number(v.start) || 0;
+    return `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${id}?start=${t}&rel=0" title="${esc(s.name)} video" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="vidlink"><a href="https://www.youtube.com/watch?v=${id}&t=${t}s" target="_blank" rel="noopener">Watch on YouTube \u2197</a></p>`;
+  }).join("")}
+  <button class="back" type="button" id="back">Back to the full article</button>
+</section>`;
+
+let chosen = null;   // set by click / tap / Enter
+let shown = "none";  // what the panel shows now
+
+const show = (key) => {
+  if (key === shown) return;
+  shown = key;
+  panel.innerHTML = key && byKey[key] ? styleHTML(byKey[key]) : articleHTML();
+  emblem.querySelectorAll(".tri").forEach((g) => g.classList.toggle("on", g.dataset.key === key));
+};
+
+const choose = (key) => {
+  chosen = chosen === key ? null : key;
+  show(chosen);
+};
+
+const finePointer = matchMedia("(hover: hover)").matches;
+emblem.querySelectorAll(".tri").forEach((g) => {
+  if (finePointer) {
+    g.addEventListener("mouseenter", () => show(g.dataset.key));
+    g.addEventListener("mouseleave", () => show(chosen));
+  }
+  g.addEventListener("click", () => choose(g.dataset.key));
+  g.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(g.dataset.key); }
+  });
+});
+
+panel.addEventListener("click", (e) => {
+  if (e.target.closest("#back")) { chosen = null; show(null); document.getElementById("top").scrollIntoView(); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && chosen) { chosen = null; show(null); } });
+
+// Sign-up: email only. ENDPOINT is the Apps Script web app URL; empty means not connected yet.
+const ENDPOINT = "";
+const signup = document.getElementById("signup"), msg = document.getElementById("msg"), go = document.getElementById("go");
+signup.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = document.getElementById("email").value.trim();
+  if (signup.website.value) return;
+  if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = "That email doesn't look right."; document.getElementById("email").focus(); return; }
+  if (!ENDPOINT) { msg.textContent = "Preview only: sign-ups aren't connected yet."; return; }
+  go.disabled = true; msg.textContent = "Sending...";
+  try {
+    const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ email, page: location.href }) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || "failed");
+    signup.style.display = "none"; msg.textContent = "Thanks. You're on the list.";
+  } catch (err) { msg.textContent = "Something went wrong. Please try again."; go.disabled = false; }
+});
+
+if (!finePointer) document.getElementById("hint").textContent = "Tap a triangle to read about each style. Tap it again for the full article.";
+show(null);
+}
+</script>
+</body>
+</html>
